@@ -20,20 +20,20 @@ Plug-in modules (shared by both driver boards):
 
 - **Touch module** — TTP223 ×2 — https://pajenicko.cz/sverio-paperboard-dotykovy-modul-ttp223-touch-2x
 - **Button module** — 4× tactile switches — https://pajenicko.cz/sverio-paperboard-tlacitkovy-modul-button-board-4x
-- **RTC module** — PCF8523 (I²C) — https://pajenicko.cz/sverio-paperboard-rtc-modul-pcf8523-i2c
+- **RTC module** — PCF8523 (I²C) — https://pajenicko.cz/sverio-paperboard-rtc-modul-pcf8523-i2c — *SPI driver board only; not compatible with the EPDIY driver board because of an I²C address collision (PCF8523 and the EPDIY power-management IC TPS65185 both sit at `0x68`).*
 - **microSD module** — SPI µSD card adapter — https://pajenicko.cz/sverio-paperboard-modul-ctecky-microsd-usd-card-adapter-spi
 
 ## Examples
 
-Each example exists in both `spi/` and `epdiy/` variants. The code is intentionally minimal and self-contained — no shared application library, only the e-paper driver.
+Most examples exist in both `spi/` and `epdiy/` variants. The code is intentionally minimal and self-contained — no shared application library, only the e-paper driver.
 
-| Example         | Module          | What it does                                                                                       |
-|-----------------|-----------------|----------------------------------------------------------------------------------------------------|
-| `battery_test`  | (built-in)      | Reads battery voltage via calibrated ADC on GPIO1 (enable on GPIO2), draws gauge + bar graph.       |
-| `button_test`   | Button board    | Wakes from deep sleep on button press; shows which button was pressed and the press count.          |
-| `touch_test`    | Touch board     | Wakes from deep sleep on TTP223 touch; shows which pad was touched.                                 |
-| `i2c_rtc_test`  | RTC board       | Scans I²C bus, reads PCF8523, displays time/date.                                                   |
-| `sd_card_test`  | microSD board   | Mounts the SD card, walks the filesystem, renders the directory tree on the display.                |
+| Example         | Module          | SPI | EPDIY | What it does                                                                                       |
+|-----------------|-----------------|:---:|:-----:|----------------------------------------------------------------------------------------------------|
+| `battery_test`  | (built-in)      | ✓   | ✓     | Reads battery voltage via calibrated ADC on GPIO1 (enable on GPIO2), draws gauge + bar graph.       |
+| `button_test`   | Button board    | ✓   | ✓     | Wakes from deep sleep on button press; shows which button was pressed and the press count.          |
+| `touch_test`    | Touch board     | ✓   | ✓     | Wakes from deep sleep on TTP223 touch; shows which pad was touched.                                 |
+| `i2c_rtc_test`  | RTC board       | ✓   | —     | Scans I²C bus, reads PCF8523, displays time/date. **SPI driver board only** — see RTC note above.   |
+| `sd_card_test`  | microSD board   | ✓   | ✓     | Mounts the SD card, walks the filesystem, renders the directory tree on the display.                |
 
 ## Build
 
@@ -69,7 +69,6 @@ sverio-paperboard-examples/
 │   ├── README.md
 │   ├── battery_test/
 │   ├── button_test/
-│   ├── i2c_rtc_test/
 │   ├── sd_card_test/
 │   └── touch_test/
 └── spi/

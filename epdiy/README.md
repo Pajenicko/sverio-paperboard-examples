@@ -17,12 +17,13 @@ Parallel e-paper signals are handled internally by the epdiy `sverio_paperboard_
 ### Peripheral modules (remapped vs SPI variant)
 | Module       | Signals                                              |
 |--------------|------------------------------------------------------|
-| **I²C** (RTC) | SDA = GPIO39, SCL = GPIO40                          |
 | **Touch**    | T1 = GPIO11, T2 = GPIO10 (idle HIGH, touch LOW)      |
 | **Buttons**  | BTN1 = GPIO12, BTN2 = GPIO13, BTN3 = GPIO10, BTN4 = GPIO11 (active HIGH, RTC pull-down) |
 | **microSD**  | CS = GPIO10, MOSI = GPIO11, SCK = GPIO12, MISO = GPIO13 (FSPI) |
 
 > The touch/button/SD modules share pins (GPIO10–13) — use only one at a time.
+
+> **RTC module not supported on EPDIY.** The PCF8523 RTC sits at I²C address `0x68`, which is already used by the EPDIY power-management IC (TPS65185). Use the RTC module only with the SPI driver board. If you need a hardware clock on EPDIY, use an RTC at a different I²C address.
 
 ## E-paper panel
 
@@ -39,9 +40,10 @@ build_flags =
 
 - **[battery_test](battery_test)** — calibrated battery voltage reading, drawn with `epd_*` primitives.
 - **[button_test](button_test)** — deep-sleep wake on any of 4 buttons; remembers last button + press count across sleeps using RTC memory.
-- **[i2c_rtc_test](i2c_rtc_test)** — I²C scanner + PCF8523 RTC read.
 - **[sd_card_test](sd_card_test)** — mounts microSD on FSPI and prints the directory tree.
 - **[touch_test](touch_test)** — deep-sleep wake on TTP223 touch.
+
+> No `i2c_rtc_test` here — see the RTC compatibility note above. The SPI variant has it: [`spi/i2c_rtc_test`](../spi/i2c_rtc_test).
 
 ## Build
 
